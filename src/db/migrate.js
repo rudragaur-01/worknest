@@ -1,15 +1,8 @@
 
-import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import pg from 'pg';
-
-const { Pool } = pg;
-
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-});
+import { pool } from '../config/database.js';
 
 const migrationsDir = path.join(
     path.dirname(fileURLToPath(import.meta.url)),
